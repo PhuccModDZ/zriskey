@@ -27,7 +27,10 @@ module.exports = async (req, res) => {
       expires_at: expiresAt,
       banned: false,
     };
-    await redisSetJson(`key:${key}`, rec, ttl);
+    const saved = await redisSetJson(`key:${key}`, rec, ttl);
+    if (saved !== 'OK') {
+      return res.status(500).json({ ok: false, error: 'Không lưu được vào Upstash Redis. Kiểm tra lại kết nối Storage trên Vercel.' });
+    }
     return res.status(200).json({ ok: true, mode: 'redis', ...rec });
   }
 
@@ -41,6 +44,6 @@ module.exports = async (req, res) => {
     app,
     hwid,
     expires_at: expiresAt,
-    note: 'Chưa kết nối Upstash Redis nên key dùng chữ ký HMAC (không khóa/ban từ xa được).',
+    note: 'Chưa kết nối Upstash Redis nên key dùng chữ ký HMAC (không đặt tên tùy chỉnh được).',
   });
 };

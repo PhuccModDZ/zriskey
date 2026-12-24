@@ -6,13 +6,13 @@
 
 module.exports = {
   // Chuỗi bí mật ký key (hãy đổi thành chuỗi bất kỳ của riêng bạn)
-  SECRET_KEY: process.env.SECRET_KEY || 'ZRISKEY-HWAXW-1332',
+  SECRET_KEY: process.env.SECRET_KEY || 'FROSTKEY_DOI_CHUOI_BI_MAT_938472',
 
   // Tiền tố của Key (VD: KEY -> KEY-A1B2-C3D4-E5F6)
   KEY_PREFIX: (process.env.KEY_PREFIX || 'KEY').toUpperCase().replace(/[^A-Z0-9]/g, ''),
 
   // Mã Admin để gọi API khóa/mở khóa key (/api/revoke?admin=...&key=...)
-  ADMIN_CODE: process.env.ADMIN_CODE || '0412',
+  ADMIN_CODE: process.env.ADMIN_CODE || 'ADMIN2026',
 
   // API Token của các web vượt link
   PROVIDERS: {

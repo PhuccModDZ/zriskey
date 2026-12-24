@@ -12,8 +12,8 @@ module.exports = async (req, res) => {
     return res.status(200).json({ valid: false, reason: 'Thiếu tham số key' });
   }
 
-  // 1. Redis mode (Anti-bypass 100%, 1 Key = 1 HWID, có thể khóa key từ xa)
-  if (hasRedis() && rawKey.toUpperCase().startsWith(`${cfg.KEY_PREFIX}-`) && !rawKey.includes('.')) {
+  // 1. Luôn kiểm tra trong Upstash Redis trước nếu đã kết nối (hỗ trợ cả key tự đặt tên như VIP2026!)
+  if (hasRedis() && !rawKey.includes('.')) {
     const keyUpper = rawKey.toUpperCase();
     const rec = await redisGetJson(`key:${keyUpper}`);
     if (!rec) {
@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
       return res.status(200).json({ valid: false, reason: 'Key đã hết hạn' });
     }
 
-    // Tự động khóa vào thiết bị đầu tiên kích hoạt nếu lúc getkey chưa nhập HWID
+    // Tự động khóa vào thiết bị đầu tiên kích hoạt nếu chưa gắn HWID
     if (hwid) {
       if (!rec.hwid) {
         rec.hwid = hwid;
@@ -47,7 +47,7 @@ module.exports = async (req, res) => {
     });
   }
 
-  // 2. HMAC fallback (nếu chưa kết nối Redis)
+  // 2. HMAC fallback (nếu chưa kết nối Redis hoặc là key HMAC có dấu '.')
   const prefixDash = `${cfg.KEY_PREFIX}-`;
   const token = rawKey.startsWith(prefixDash) ? rawKey.slice(prefixDash.length) : rawKey;
   const data = verifyData(token);
