@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
 
   if (!prov.apiKey) {
     return res.status(500).send(
-      `Chưa nhập API Key cho ${prov.name}. Hãy mở file api/_config.js dán API Key vào (hoặc thêm biến trên Vercel).`
+      `Chưa nhập API Key cho ${prov.name}.`
     );
   }
 
@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
     const data = await r.json();
     const shortLink = data?.[prov.jsonField] || data?.shortenedUrl || data?.url || data?.shortLink || '';
     if (!shortLink || (!shortLink.startsWith('https://') && !shortLink.startsWith('http://'))) {
-      return res.status(502).send(`API ${prov.name} không trả về link hợp lệ. Kiểm tra lại API Key!`);
+      return res.status(502).send(`API ${prov.name} không trả về link hợp lệ. Vui lòng liên hệ admin!`);
     }
     res.setHeader('Location', shortLink);
     return res.status(302).end();
