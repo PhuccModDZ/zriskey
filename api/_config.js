@@ -18,7 +18,7 @@ module.exports = {
   PROVIDERS: {
     l4m: {
       name: 'Link4M',
-      apiKey: process.env.LINK4M_API_KEY || 'https://link4m.co/api-shorten/v2?api=6ab3afe4da0f6605066af30b&url=yourdestinationlink.com', // <-- Dán API Link4M vào giữa hai dấu ''
+      apiKey: process.env.LINK4M_API_KEY || '6ab3afe4da0f6605066af30b', // <-- Dán API Link4M vào giữa hai dấu ''
       endpoint: 'https://link4m.co/api-shorten/v2?api={API_KEY}&url={URL}',
       jsonField: 'shortenedUrl',
     },
