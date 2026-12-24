@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhận Key — Key Free Portal</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-blue"></div><div class="orb orb-violet"></div><div class="orb orb-mint"></div></div>
+  <canvas id="snow-canvas"></canvas>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="topbar-inner glass">
+        <a href="index.html" class="brand"><div class="brand-icon">K</div><div><div class="brand-name">Key Free Portal</div><div class="status-dot">Callback xác thực</div></div></a>
+        <nav class="nav-links"><a href="index.html" class="nav-link">Lấy Key</a><a href="check.html" class="nav-link">Kiểm tra Key</a></nav>
+      </div>
+    </header>
+    <main class="container" style="max-width: 580px;">
+      <section class="card glass" style="text-align: center; padding: 34px 26px;">
+        <div id="cb-badge" class="badge badge-amber" style="margin-bottom: 12px;">Đang kiểm tra</div>
+        <h1 id="cb-title" style="margin: 0 0 8px; font-size: 24px;">Đang nhận kết quả...</h1>
+        <p id="cb-desc" style="margin: 0 0 18px; color: var(--text-muted); font-size: 14px;"></p>
+        <div id="cb-key-wrap" class="key-box hidden">
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">License Key</div>
+          <div id="cb-key-value" class="key-value" style="font-size: 16px;">--</div>
+          <div id="cb-meta" class="meta-text">--</div>
+        </div>
+        <div class="row" style="justify-content: center;">
+          <button id="btn-copy-key" class="btn btn-primary hidden" type="button">Sao chép Key</button>
+          <a href="index.html" class="btn btn-secondary">Quay về trang Lấy Key</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="assets/snow.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    const key = p.get('key');
+    const err = p.get('error');
+    const badge = document.getElementById('cb-badge');
+    const title = document.getElementById('cb-title');
+    const desc = document.getElementById('cb-desc');
+    if (key) {
+      badge.className = 'badge badge-green';
+      badge.textContent = 'Xác thực thành công';
+      title.textContent = 'Key của bạn đã sẵn sàng!';
+      desc.textContent = 'Sao chép mã Key bên dưới và dán vào ứng dụng.';
+      document.getElementById('cb-key-value').textContent = key;
+      const expTs = Number(p.get('exp') || 0);
+      const expStr = expTs ? new Date(expTs * 1000).toLocaleString('vi-VN') : '';
+      document.getElementById('cb-meta').textContent = `Game: ${p.get('app') || ''} • Cổng: ${p.get('prov') || ''} • Hết hạn: ${expStr}`;
+      document.getElementById('cb-key-wrap').classList.remove('hidden');
+      const btn = document.getElementById('btn-copy-key');
+      btn.classList.remove('hidden');
+      btn.addEventListener('click', () => ServerKeyApp.copy(key));
+    } else {
+      badge.className = 'badge badge-red';
+      badge.textContent = 'Lỗi xác thực';
+      title.textContent = 'Không thể cấp Key';
+      desc.textContent = err || 'Thiếu mã xác thực. Vui lòng bắt đầu từ trang Lấy Key.';
+    }
+  </script>
+</body>
+</html>

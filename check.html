@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra Key — Key Free Portal</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-blue"></div><div class="orb orb-violet"></div><div class="orb orb-mint"></div></div>
+  <canvas id="snow-canvas"></canvas>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="topbar-inner glass">
+        <a href="index.html" class="brand"><div class="brand-icon">K</div><div><div class="brand-name">Key Free Portal</div><div class="status-dot">Kiểm tra thời hạn</div></div></a>
+        <nav class="nav-links"><a href="index.html" class="nav-link">Lấy Key</a><a href="check.html" class="nav-link active">Kiểm tra Key</a></nav>
+      </div>
+    </header>
+    <main class="container" style="max-width: 620px;">
+      <section class="hero">
+        <div class="hero-pill">Vercel Serverless API</div>
+        <h1>Kiểm tra trạng thái Key</h1>
+        <p>Nhập mã Key (và HWID nếu có) để kiểm tra thời hạn trực tiếp.</p>
+      </section>
+      <section class="card glass stack">
+        <div><label class="field-label" for="check-key">Mã License Key</label><input id="check-key" class="input mono" type="text" placeholder="KEY-..."></div>
+        <div><label class="field-label" for="check-hwid">HWID (tùy chọn)</label><input id="check-hwid" class="input mono" type="text" placeholder="Bỏ trống nếu không ràng buộc"></div>
+        <button id="btn-check" type="button" class="btn btn-primary btn-full">Kiểm tra Key</button>
+        <div id="check-result" class="alert hidden"></div>
+      </section>
+    </main>
+  </div>
+  <script src="assets/snow.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    document.getElementById('btn-check').addEventListener('click', async () => {
+      const key = document.getElementById('check-key').value.trim();
+      const hwid = document.getElementById('check-hwid').value.trim();
+      const box = document.getElementById('check-result');
+      box.classList.remove('hidden');
+      if (!key) { box.className = 'alert alert-warn'; box.textContent = 'Vui lòng nhập mã Key.'; return; }
+      try {
+        const r = await fetch(`/api/verify?key=${encodeURIComponent(key)}&hwid=${encodeURIComponent(hwid)}`);
+        const res = await r.json();
+        if (res.valid) {
+          const hrs = Math.floor((res.expires_in || 0) / 3600);
+          const mins = Math.floor(((res.expires_in || 0) % 3600) / 60);
+          box.className = 'alert alert-ok';
+          box.innerHTML = `Key hợp lệ • Game: <strong>${res.app}</strong> • Còn lại: ${hrs} giờ ${mins} phút.`;
+        } else {
+          box.className = 'alert alert-err';
+          box.textContent = res.reason || 'Key không hợp lệ hoặc đã hết hạn.';
+        }
+      } catch (e) {
+        box.className = 'alert alert-err';
+        box.textContent = 'Không kết nối được /api/verify trên Vercel.';
+      }
+    });
+  </script>
+</body>
+</html>

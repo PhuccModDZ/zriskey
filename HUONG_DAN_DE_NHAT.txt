@@ -1,0 +1,27 @@
+HƯỚNG DẪN CÀI ĐẶT CỰC DỄ (CHỐNG BYPASS 100%, 1 KEY = 1 THIẾT BỊ)
+==================================================================
+
+BƯỚC 1 — DÁN API LINK4M / LAYMA (KHÔNG CẦN TÌM CHỖ THÊM BIẾN)
+Mở file `api/_config.js` bằng Notepad hoặc trên GitHub, dán API Token của bạn vào:
+   apiKey: process.env.LINK4M_API_KEY || 'DAN_API_LINK4M_VAO_DAY',
+(Làm tương tự cho LayMa / YeuMoney nếu bạn có dùng.)
+Sau đó push lên GitHub và Deploy trên Vercel.
+
+BƯỚC 2 — BẬT DATABASE MIỄN PHÍ TRÊN VERCEL (CHỈ 3 CÚ CLICK, KHÔNG CẦN CODE!)
+1. Mở project của bạn trên https://vercel.com
+2. Nhấn tab "Storage" ở thanh trên cùng -> chọn "Upstash" -> "Upstash Redis" (gói Free).
+3. Nhấn "Create / Connect" để gắn vào project hiện tại.
+   (Vercel sẽ TỰ ĐỘNG điền hết biến môi trường cho bạn — bạn KHÔNG cần tự gõ gì cả!)
+4. Vào tab "Deployments" -> nhấn dấu "..." ở bản mới nhất -> "Redeploy".
+
+XONG! HỆ THỐNG ĐÃ TỰ ĐỘNG:
+- Tạo link vượt thật qua Link4M / LayMa / YeuMoney (không lộ API token)
+- Chống F5 / share link callback (?verify= chỉ dùng được đúng 1 lần rồi tự xóa!)
+- Tạo Key ngắn gọn đẹp (VD: KEY-A1B2-C3D4-E5F6)
+- Khóa cứng 1 Key = 1 thiết bị (tự gắn vào HWID đầu tiên kích hoạt trên app)
+
+URL API CHO ỨNG DỤNG CỦA BẠN KIỂM TRA KEY:
+  GET https://ten-web.vercel.app/api/verify?key=MA_KEY&hwid=MA_THIET_BI
+
+URL KHÓA 1 KEY TỪ XA (DÀNH CHO ADMIN):
+  GET https://ten-web.vercel.app/api/revoke?admin=ADMIN2026&key=MA_KEY

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhận key miễn phí · Key Free Portal</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .dtq-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    @media (min-width: 860px) { .dtq-grid { grid-template-columns: 5fr 7fr; } }
+    .step-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+    .step-num { width: 28px; height: 28px; border-radius: 8px; background: #fff; border: 1px solid var(--border); color: var(--primary); font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .selected-pill { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; margin-top: 20px; }
+    .app-avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .prov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 480px) { .prov-grid { grid-template-columns: 1fr 1fr; } }
+    .choice-btn { padding: 11px 12px; border-radius: 12px; text-align: left; cursor: pointer; color: var(--text); font-family: inherit; transition: border-color 0.18s, background 0.18s, box-shadow 0.18s; }
+    .choice-btn.active { background: rgba(232, 240, 254, 0.85); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12); }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-blue"></div><div class="orb orb-violet"></div><div class="orb orb-mint"></div></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="topbar-inner glass">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">K</div>
+          <div>
+            <div class="brand-name">Key Free Portal</div>
+            <div class="status-dot">Chạy trên Vercel Serverless</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link active">Lấy Key</a>
+          <a href="check.html" class="nav-link">Kiểm tra Key</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container container-wide">
+      <div class="dtq-grid">
+        <div>
+          <div class="hero-pill">Không cần Database · Vercel API</div>
+          <h1 style="margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.02em;">
+            Chọn game.<br>Nhận key.<br><span style="color: var(--primary);">Vào trận.</span>
+          </h1>
+          <p style="margin: 0 0 22px; font-size: 14px; color: var(--text-muted); line-height: 1.55; max-width: 360px;">
+            Một vài bước đơn giản để lấy key miễn phí cho game hoặc ứng dụng bạn yêu thích.
+          </p>
+          <div class="step-row"><div class="step-num">01</div><div><strong style="font-size:14px;">Chọn game &amp; gói</strong><div style="font-size:12px;color:var(--text-muted);">Thời hạn phù hợp với bạn</div></div></div>
+          <div class="step-row"><div class="step-num">02</div><div><strong style="font-size:14px;">Hoàn tất vượt link</strong><div style="font-size:12px;color:var(--text-muted);">Làm theo hướng dẫn của cổng</div></div></div>
+          <div class="step-row"><div class="step-num">03</div><div><strong style="font-size:14px;">Nhận key, vào game</strong><div style="font-size:12px;color:var(--text-muted);">Sao chép và bắt đầu sử dụng</div></div></div>
+          <div class="selected-pill glass">
+            <div class="row"><div class="app-avatar" id="sel-letter">F</div><div><div style="font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;">ĐANG CHỌN</div><div style="font-size:14px;font-weight:700;" id="sel-name">FrostKey App V1</div></div></div>
+            <span class="badge badge-green">FREE</span>
+          </div>
+        </div>
+
+        <section class="card glass stack">
+          <div class="row" style="justify-content: space-between; font-size: 11px; font-weight: 700; font-family: ui-monospace, monospace;">
+            <span style="color: var(--primary);">GET YOUR KEY</span>
+            <span style="color: var(--text-muted);">01 — 03</span>
+          </div>
+          <div>
+            <h2 style="margin: 0 0 4px; font-size: 22px;">Nhận key miễn phí</h2>
+            <p style="margin: 0; font-size: 13px; color: var(--text-muted);">Chọn game và gói key để tiếp tục.</p>
+          </div>
+          <div>
+            <label class="field-label" for="app-select"><span style="color:var(--primary);font-family:ui-monospace,monospace;">01</span> Chọn game / ứng dụng</label>
+            <select id="app-select" class="select">
+              <option value="FrostKey App V1">FrostKey App V1</option>
+              <option value="Mod Menu Android">Mod Menu Android</option>
+              <option value="Tool Auto Pro">Tool Auto Pro</option>
+            </select>
+          </div>
+          <div>
+            <div class="field-label"><span style="color:var(--primary);font-family:ui-monospace,monospace;">02</span> Chọn thời hạn</div>
+            <div class="tier-grid" id="tier-grid">
+              <button type="button" class="choice-btn glass-sub active" data-hours="12" data-links="1"><div style="font-weight:700;font-size:14px;">12 Giờ</div><div style="font-size:11px;color:var(--text-muted);">1 liên kết</div></button>
+              <button type="button" class="choice-btn glass-sub" data-hours="24" data-links="2"><div style="font-weight:700;font-size:14px;">24 Giờ</div><div style="font-size:11px;color:var(--text-muted);">2 liên kết</div></button>
+            </div>
+          </div>
+          <div>
+            <div class="field-label"><span style="color:var(--primary);font-family:ui-monospace,monospace;">03</span> Chọn cổng vượt link</div>
+            <div class="prov-grid" id="prov-grid">
+              <button type="button" class="choice-btn glass-sub active" data-prov="l4m" style="text-align:center;font-weight:600;font-size:12px;">Link4M</button>
+              <button type="button" class="choice-btn glass-sub" data-prov="layma" style="text-align:center;font-weight:600;font-size:12px;">LayMa</button>
+              <button type="button" class="choice-btn glass-sub" data-prov="yeumoney" style="text-align:center;font-weight:600;font-size:12px;">YeuMoney</button>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="hwid-input">Mã thiết bị / HWID (tùy chọn)</label>
+            <input id="hwid-input" class="input mono" type="text" placeholder="Ví dụ: ANDROID-8F29A...">
+          </div>
+          <div class="glass-sub row" style="justify-content: space-between; padding: 10px 14px; border-radius: 12px; font-size: 12px;">
+            <strong id="sum-dur">12 Giờ sử dụng</strong>
+            <span style="color: var(--text-muted);">1 thiết bị</span>
+          </div>
+          <button id="btn-getkey" type="button" class="btn btn-primary btn-full">Tiếp tục lấy key →</button>
+          <p id="sum-note" style="margin: 0; text-align: center; font-size: 12px; color: var(--text-muted);">Hoàn tất 1 liên kết để nhận key của bạn.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner glass-sub">
+        <span>© 2026 <strong>Key Free Portal</strong></span>
+        <span>Vercel Serverless · Zero Database</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/snow.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    let hours = 12, prov = 'l4m';
+    const appSel = document.getElementById('app-select');
+    appSel.addEventListener('change', () => {
+      document.getElementById('sel-name').textContent = appSel.value;
+      document.getElementById('sel-letter').textContent = appSel.value.charAt(0).toUpperCase();
+    });
+    document.querySelectorAll('#tier-grid .choice-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#tier-grid .choice-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      hours = b.dataset.hours;
+      document.getElementById('sum-dur').textContent = hours + ' Giờ sử dụng';
+      document.getElementById('sum-note').textContent = 'Hoàn tất ' + b.dataset.links + ' liên kết để nhận key của bạn.';
+    }));
+    document.querySelectorAll('#prov-grid .choice-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#prov-grid .choice-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      prov = b.dataset.prov;
+    }));
+    document.getElementById('btn-getkey').addEventListener('click', () => {
+      const hwid = document.getElementById('hwid-input').value.trim();
+      const qs = new URLSearchParams({ provider: prov, app: appSel.value, hours: String(hours), hwid });
+      window.location.href = '/api/start?' + qs.toString();
+    });
+  </script>
+</body>
+</html>
