@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
 
   if (!prov.apiKey) {
     return res.status(500).send(
-      `Chưa nhập API Key cho ${prov.name}. Hãy mở file api/_config.js dán API Key vào (hoặc thêm biến trên Vercel).`
+      `Chưa nhập API Key cho ${prov.name}.`
     );
   }
 
