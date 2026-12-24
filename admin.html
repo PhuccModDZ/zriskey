@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel · Tạo & Quản lý Key</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs"><div class="orb orb-blue"></div><div class="orb orb-violet"></div><div class="orb orb-mint"></div></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="topbar-inner glass">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">A</div>
+          <div>
+            <div class="brand-name">Admin Panel</div>
+            <div class="status-dot">Tạo &amp; Quản lý Key</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Lấy Key</a>
+          <a href="check.html" class="nav-link">Kiểm tra Key</a>
+          <a href="admin.html" class="nav-link active">Admin</a>
+          <button id="btn-logout" type="button" class="btn btn-secondary hidden" style="padding: 6px 14px; font-size: 12px;">Đăng xuất</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container container-wide">
+      <!-- Login Gate -->
+      <section id="gate-card" class="card glass" style="max-width: 440px; margin: 40px auto; text-align: center;">
+        <h2 style="margin: 0 0 6px;">Đăng nhập Admin Panel</h2>
+        <p style="margin: 0 0 16px; font-size: 13px; color: var(--text-muted);">Nhập <code>ADMIN_CODE</code> đã đặt trong <code>api/_config.js</code> (mặc định: <code>ADMIN2026</code>).</p>
+        <form id="login-form" class="stack">
+          <input id="admin-pass" type="password" class="input mono" placeholder="Nhập mã Admin...">
+          <button class="btn btn-primary btn-full" type="submit">Vào Admin Panel</button>
+          <div id="login-err" class="alert alert-err hidden"></div>
+        </form>
+      </section>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="admin-body" class="hidden">
+        <!-- Create Manual Key -->
+        <section class="card glass stack">
+          <div class="row" style="justify-content: space-between;">
+            <h2 style="margin: 0; font-size: 18px;">Tạo Key thủ công</h2>
+            <span id="redis-status" class="badge badge-amber">Đang kiểm tra Redis...</span>
+          </div>
+          <form id="create-form" class="grid-2">
+            <div>
+              <label class="field-label">Tên Key tùy chỉnh (bỏ trống sẽ tự tạo)</label>
+              <input id="ck-custom" class="input mono" type="text" placeholder="VD: VIP-2026 hoặc bỏ trống">
+            </div>
+            <div>
+              <label class="field-label">Tên game / ứng dụng</label>
+              <input id="ck-app" class="input" type="text" value="VIP Manual">
+            </div>
+            <div>
+              <label class="field-label">Thời hạn</label>
+              <select id="ck-hours" class="select">
+                <option value="12">12 giờ</option>
+                <option value="24" selected>1 ngày (24 giờ)</option>
+                <option value="72">3 ngày (72 giờ)</option>
+                <option value="168">7 ngày (1 tuần)</option>
+                <option value="720">30 ngày (1 tháng)</option>
+                <option value="8760">365 ngày (1 năm)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">HWID (bỏ trống = tự khóa máy đầu tiên)</label>
+              <input id="ck-hwid" class="input mono" type="text" placeholder="Tùy chọn...">
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">Tạo Key ngay</button>
+            </div>
+          </form>
+          <div id="created-box" class="key-box hidden">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);">KEY VỪA TẠO</div>
+            <div id="created-key" class="key-value" style="font-size: 18px;">--</div>
+            <div style="margin-top: 10px;">
+              <button id="btn-copy-new" type="button" class="btn btn-secondary" style="padding: 7px 16px; font-size: 12px;">Sao chép Key</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key List -->
+        <section class="card glass stack">
+          <div class="row" style="justify-content: space-between;">
+            <h2 style="margin: 0; font-size: 18px;">Danh sách Key trên hệ thống</h2>
+            <button id="btn-refresh" type="button" class="btn btn-secondary" style="padding: 7px 14px; font-size: 12px;">Làm mới</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã Key</th>
+                  <th>Game / Nguồn</th>
+                  <th>HWID</th>
+                  <th>Hết hạn</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="keys-tbody">
+                <tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Chưa có dữ liệu.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/snow.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    let adminPass = sessionStorage.getItem('sk_vercel_admin') || '';
+
+    async function loadKeys() {
+      const r = await fetch('/api/list_keys?admin=' + encodeURIComponent(adminPass));
+      if (r.status === 403) {
+        sessionStorage.removeItem('sk_vercel_admin');
+        adminPass = '';
+        document.getElementById('gate-card').classList.remove('hidden');
+        document.getElementById('admin-body').classList.add('hidden');
+        document.getElementById('btn-logout').classList.add('hidden');
+        const err = document.getElementById('login-err');
+        err.textContent = 'Sai mã Admin!';
+        err.classList.remove('hidden');
+        return false;
+      }
+      const data = await r.json();
+      document.getElementById('gate-card').classList.add('hidden');
+      document.getElementById('admin-body').classList.remove('hidden');
+      document.getElementById('btn-logout').classList.remove('hidden');
+
+      const st = document.getElementById('redis-status');
+      if (data.redis) {
+        st.className = 'badge badge-green';
+        st.textContent = 'Đã kết nối Upstash Redis';
+      } else {
+        st.className = 'badge badge-amber';
+        st.textContent = 'Chưa bật Redis (chế độ HMAC)';
+      }
+
+      const tb = document.getElementById('keys-tbody');
+      if (!data.keys || !data.keys.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Chưa có key nào được lưu.</td></tr>';
+        return true;
+      }
+
+      const now = Math.floor(Date.now() / 1000);
+      tb.innerHTML = data.keys.map(k => {
+        const expStr = new Date((k.expires_at || 0) * 1000).toLocaleString('vi-VN');
+        const statusBadge = k.banned
+          ? '<span class="badge badge-red">Đã khóa</span>'
+          : ((k.expires_at || 0) < now ? '<span class="badge badge-amber">Hết hạn</span>' : '<span class="badge badge-green">Còn hạn</span>');
+        return `
+          <tr>
+            <td class="mono" style="font-weight:700;color:var(--primary);">${k.key}</td>
+            <td>${k.app || ''} <span style="color:var(--text-muted);font-size:11px;">(${k.provider || ''})</span></td>
+            <td class="mono">${k.hwid || 'Chưa gắn'}</td>
+            <td>${expStr}</td>
+            <td>${statusBadge}</td>
+            <td>
+              <button type="button" class="btn btn-secondary" style="padding:4px 10px;font-size:11px;" onclick="ServerKeyApp.copy('${k.key}')">Copy</button>
+              ${!k.banned ? `<button type="button" class="btn btn-danger" style="padding:4px 10px;font-size:11px;" onclick="revokeKey('${k.key}')">Khóa</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+      return true;
+    }
+
+    async function revokeKey(key) {
+      const r = await fetch(`/api/revoke?admin=${encodeURIComponent(adminPass)}&key=${encodeURIComponent(key)}`);
+      const res = await r.json();
+      ServerKeyApp.toast(res.ok ? res.message : (res.error || 'Lỗi khóa key'));
+      if (res.ok) loadKeys();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('login-err').classList.add('hidden');
+      adminPass = document.getElementById('admin-pass').value.trim();
+      if (!adminPass) return;
+      const ok = await loadKeys();
+      if (ok) sessionStorage.setItem('sk_vercel_admin', adminPass);
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      sessionStorage.removeItem('sk_vercel_admin');
+      adminPass = '';
+      location.reload();
+    });
+
+    document.getElementById('btn-refresh').addEventListener('click', loadKeys);
+
+    document.getElementById('create-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const qs = new URLSearchParams({
+        admin: adminPass,
+        custom: document.getElementById('ck-custom').value.trim(),
+        app: document.getElementById('ck-app').value.trim(),
+        hours: document.getElementById('ck-hours').value,
+        hwid: document.getElementById('ck-hwid').value.trim(),
+      });
+      const r = await fetch('/api/create_key?' + qs.toString());
+      const res = await r.json();
+      if (!res.ok) {
+        ServerKeyApp.toast(res.error || 'Không tạo được key');
+        return;
+      }
+      document.getElementById('created-key').textContent = res.key;
+      document.getElementById('created-box').classList.remove('hidden');
+      document.getElementById('btn-copy-new').onclick = () => ServerKeyApp.copy(res.key);
+      ServerKeyApp.toast('Đã tạo Key thành công!');
+      loadKeys();
+    });
+
+    if (adminPass) loadKeys();
+  </script>
+</body>
+</html>
